@@ -82,6 +82,7 @@ export const products = [
 
     images: [
       '/images/products/esp32-wroom-devboard/esp32-wroom-devboard-1.png',
+      '/images/products/esp32-wroom-devboard/esp32-wroom-devboard-2.png',
     ],
 
     createdAt: '11/30/2026',
