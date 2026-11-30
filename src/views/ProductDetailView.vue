@@ -8,6 +8,7 @@ import Breadcrumb from '../components/common/Breadcrumb.vue'
 import ImageWithFallback from '../components/ui/ImageWithFallback.vue'
 import EmptyState from '../components/common/EmptyState.vue'
 import BaseButton from '../components/ui/BaseButton.vue'
+import ShareButton from '../components/products/ShareButton.vue'
 
 const props = defineProps({
   slug: { type: String, required: true },
@@ -67,6 +68,13 @@ const breadcrumbItems = computed(() => [
           {{ formatPrice(product.price) }}
           <span class="text-base font-normal text-slate-500 dark:text-slate-400">تومان</span>
         </div>
+
+        <ShareButton
+          :key="product.slug"
+          class="mt-4"
+          :title="product.title"
+          :path="`/products/${product.slug}`"
+        />
 
         <div class="mt-8 rounded-xl border border-slate-200 bg-slate-50 p-4 dark:border-slate-800 dark:bg-slate-900">
           <p class="text-sm font-medium text-slate-700 dark:text-slate-200">برای خرید و اطلاعات بیشتر تماس بگیرید</p>
