@@ -2,12 +2,13 @@
 import { computed } from 'vue'
 import ImageWithFallback from '../ui/ImageWithFallback.vue'
 import { formatPrice } from '../../utils/format'
+import { getAvailabilityStyle } from '../../utils/availability'
 
 const props = defineProps({
   product: { type: Object, required: true },
 })
 
-const isAvailable = computed(() => props.product.availability === 'موجود')
+const availabilityStyle = computed(() => getAvailabilityStyle(props.product.availability))
 </script>
 
 <template>
@@ -34,9 +35,9 @@ const isAvailable = computed(() => props.product.availability === 'موجود')
       <div class="flex items-center gap-1.5 text-xs">
         <span
           class="h-1.5 w-1.5 rounded-full"
-          :class="isAvailable ? 'bg-emerald-600' : 'bg-red-400 dark:bg-red-400'"
+          :class="availabilityStyle.dot"
         />
-        <span :class="isAvailable ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'">
+        <span :class="availabilityStyle.text">
           {{ product.availability }}
         </span>
       </div>

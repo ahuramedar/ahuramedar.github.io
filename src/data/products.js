@@ -2,6 +2,8 @@
 // listing page (home, category, all-products, search) reads from here
 // automatically. No other file needs to change.
 //
+// `availability` is one of: 'موجود', 'ناموجود', 'بزودی'.
+//
 // `details` is free-form text written by the shop owner: description,
 // specs, notes — whatever is useful. It is rendered as-is, with line
 // breaks preserved, in a single unified section on the product page.
@@ -76,7 +78,7 @@ export const products = [
 
     price: 150000,
 
-    availability: 'موجود',
+    availability: 'بزودی',
 
     categoryId: 1,
 

@@ -2,6 +2,7 @@
 import { ref, computed, watch } from 'vue'
 import { getProductBySlug, getCategoryById } from '../utils/catalog'
 import { formatPrice } from '../utils/format'
+import { getAvailabilityStyle } from '../utils/availability'
 import { siteConfig } from '../config/site'
 import Breadcrumb from '../components/common/Breadcrumb.vue'
 import ImageWithFallback from '../components/ui/ImageWithFallback.vue'
@@ -14,7 +15,7 @@ const props = defineProps({
 
 const product = computed(() => getProductBySlug(props.slug))
 const category = computed(() => (product.value ? getCategoryById(product.value.categoryId) : null))
-const isAvailable = computed(() => product.value?.availability === 'موجود')
+const availabilityStyle = computed(() => getAvailabilityStyle(product.value?.availability))
 
 const activeImageIndex = ref(0)
 watch(product, () => (activeImageIndex.value = 0))
@@ -56,8 +57,8 @@ const breadcrumbItems = computed(() => [
         <p class="mt-2 text-[15px] text-slate-500 dark:text-slate-400">{{ product.shortDescription }}</p>
 
         <div class="mt-6 flex items-center gap-1.5 text-sm">
-          <span class="h-2 w-2 rounded-full" :class="isAvailable ? 'bg-emerald-600' : 'bg-red-400 dark:bg-red-400'" />
-          <span :class="isAvailable ? 'text-emerald-700 dark:text-emerald-400' : 'text-red-500 dark:text-red-400'">
+          <span class="h-2 w-2 rounded-full" :class="availabilityStyle.dot" />
+          <span :class="availabilityStyle.text">
             {{ product.availability }}
           </span>
         </div>
