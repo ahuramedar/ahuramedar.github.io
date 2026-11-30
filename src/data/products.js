@@ -80,7 +80,7 @@ export const products = [
 
     availability: 'بزودی',
 
-    categoryId: 1,
+    categoryId: 4,
 
     images: [
       '/images/products/esp32-wroom-devboard/esp32-wroom-devboard-1.png',

@@ -21,4 +21,10 @@ export const categories = [
     title: 'صنعتی',
     description: 'انواع مدارهای صنعتی',
   },
+  {
+    id: 4,
+    slug: 'educational',
+    title: 'آموزشی',
+    description: 'بردها و ابزارهای آموزشی الکترونیک',
+  },
 ]
